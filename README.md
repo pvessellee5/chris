@@ -6,41 +6,45 @@
 
 ```bash
 # Clone the class repository to your local machine
-git clone https://github.com/[REPO_URL]
+git clone https://github.com/python-react-agent-2025
 
 # Navigate into the project folder
-cd [REPO_NAME]
+cd python-react-agent-2025
 ```
 
 ### 2. Create Your Team Branch
 
 ```bash
-# Create a new branch named after your team
-git checkout -b team-[YOUR_TEAM_NAME]
+# Create a new branch named after you.
+git checkout -b your-netid-or-something-unique-to-you
 
-# Example: git checkout -b team-alpha
+# Example: git checkout -b space-drama-cfreder2
 ```
 
-This creates a separate branch for your work so it doesn't interfere with other teams.
+This creates a separate branch for your work so it doesn't accidentally interfere with other teams. The branch name often hints at the feature or change you are making.
 
 ### 3. Install Dependencies
 
 ```bash
-pip install openai python-dotenv
+pip install -r requirements.txt
 ```
 
 ### 4. Set Up Your API Key
 
 Create a `.env` file with your OpenAI API key:
 ```
-OPENAI_API_KEY=your_key_here
+OPENAI_API_KEY="The provided key goes inside the quotes"
 ```
+
+### 5. Copy the file
+
+Duplicate the `chatbot.py` and rename it to something unique to you.
 
 ---
 
 ## Overview
 
-In this exercise, you will explore a simple ReAct (Reason + Act) agent implemented as a text-based dungeon escape game. You'll modify the code to solve real problems and extend its functionality.
+In this exercise, we will explore a simple ReAct (Reason + Act) agent implemented as a text-based dungeon escape game. You'll modify the code to solve real problems and extend its functionality.
 
 ## The ReAct Pattern
 
@@ -53,23 +57,23 @@ The ReAct pattern is a fundamental agentic loop:
 
 ## Getting Started
 
-1. Run the game: `python chatbot_vanilla.py`
+1. Run the game: `python chatbot.py`
 2. Play through a few turns to understand how it works
 3. Notice how OBSERVE, REASON, and ACT are displayed separately
 
 ---
 
-## Task 1: Fix the Turn Limit (Required)
+## Task 1: Fix the Turn Limit
 
 ### The Problem
 
-The game never ends! The LLM keeps returning `GAMEOVER: FALSE` even when the player clearly escapes. This is because the LLM has no concept of how long the game has been running.
+The game never ends! The LLM struggles to return `GAMEOVER: FALSE` even when the player clearly escapes. This is due to the lack of **context**; the LLM has no concept of how long the game has been running.
 
 ### Your Task
 
-Modify `chatbot_vanilla.py` so the game ends after a fixed number of turns (e.g., 5 turns).
+Modify `your_chat_bot.py` so the game ends after a fixed number of turns (e.g., 5 turns).
 
-You have two approaches to consider:
+We have a few approaches to consider:
 
 **Option A: Inform the LLM**
 - Track the turn count in the program
@@ -151,13 +155,13 @@ After completing the tasks, answer these questions:
 
 ### 1. Save Your Work
 
-Make sure all your changes to `chatbot_vanilla.py` are saved.
+Make sure all your changes to `your_chat_bot.py` are saved.
 
 ### 2. Stage and Commit Your Changes
 
 ```bash
 # Stage your modified file
-git add chatbot_vanilla.py
+git add your_chat_bot.py
 
 # Commit with a descriptive message
 git commit -m "Added turn limit and dice roll features"
@@ -166,8 +170,8 @@ git commit -m "Added turn limit and dice roll features"
 ### 3. Push Your Branch to the Remote Repository
 
 ```bash
-# Push your team branch to GitHub
-git push origin team-[YOUR_TEAM_NAME]
+# Push your branch to GitHub
+git push origin your-branch-name
 
 # Example: git push origin team-alpha
 ```
@@ -182,7 +186,6 @@ After everyone pushes their branches, I will demonstrate how to create a **Pull 
 
 ## Submission Checklist
 
-- [ ] Modified `chatbot_vanilla.py` with turn limit fix
+- [ ] Modified `your_chat_bot.py` with turn limit fix
 - [ ] (Bonus) Added dice roll feature
-- [ ] Written reflection answers
 - [ ] Committed and pushed to your team branch
