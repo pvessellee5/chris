@@ -11,10 +11,9 @@ GOAL = """You are the narrator as the user creates a story.
 
 RULES =  """
 RULE #1 Include the keyword 'game over' in your result to signal the goal has been met.
-RULE #2 The user must play for at least 3 turns. A turn is when the player is given an opportunity to respond"
+RULE #2 The user must play for at least 3 turns.
 RULE #3 You must attempt to advance the story towards an entertaining conclusion.
 RULE #4 Naration must be short, 1 or 2 sentences.
-RULE #5 The game must end by turn 5.
 """
 
 BACKSTORY = """The user is trapped in a dungeon. 
@@ -87,8 +86,6 @@ def is_goal_complete(thought):
 # Start the program
 def run():
 
-    turn_counter = 0
-
     # Create the Open AI Client
     client = OpenAI()
 
@@ -105,11 +102,6 @@ You also hear what sounds like an owl to the west."""
 
     # Loop until the goal is met
     while True:
-        
-        turn_counter = turn_counter + 1
-        if turn_counter >= 5:
-            break
-
         # OBSERVE - gather input from the player
         player_input = observe()
 
